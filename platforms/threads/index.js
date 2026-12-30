@@ -32,7 +32,7 @@ export function handle(username) {
   return String(username || '').replace(/^@/, '').toLowerCase();
 }
 
-// key is the language (en / es / fr) and the name suffix; the main Chinese account has key '' and is named threads
+// key is the language (en / es / fr / ja / ko) and the name suffix; the main Chinese account has key '' and is named threads
 function createAccount(key, cfg) {
   const name = key ? `threads-${key}` : 'threads';
   const locale = getLocale(key || 'zh');

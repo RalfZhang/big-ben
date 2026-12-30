@@ -89,15 +89,19 @@ The daily refresh keeps the new scopes, so you only need OAuth again after more 
 
 ### Threads in other languages
 
-Top-level `config.threads` is the main Chinese account. English, Spanish and French each use their own Threads account, set in `config.threads.accounts`. They share the Meta app above (`appId`, `appSecret` and `redirectUri` are only set at the top level). Text and time zones are in `lib/locales/`.
+Top-level `config.threads` is the main Chinese account. Each other language uses its own Threads account, set in `config.threads.accounts`. They share the Meta app above (`appId`, `appSecret` and `redirectUri` are only set at the top level). Text and time zones are in `lib/locales/`.
 
 | Key | Platform name | Time zone | Example |
 | --- | --- | --- | --- |
 | `en` | `threads-en` | London | BONG BONG BONG — Big Ben here: it's 3 PM in London. 81.234% of 2026 has slipped away. |
 | `es` | `threads-es` | Mexico City | ¡Dong! ¡Dong! ¡Dong! Big Ben les avisa: son las 3 de la tarde en Ciudad de México. Ya se fue el 81.234% de 2026. |
 | `fr` | `threads-fr` | Paris | Dong ! Dong ! Dong ! Ici Big Ben : il est 15 h à Paris. Déjà 81,234 % de l'année 2026 derrière nous. |
+| `ja` | `threads-ja` | Tokyo | ゴーン！ゴーン！ゴーン！ビッグベンが日本時間の午後3時をお知らせします。2026年も、いつの間にか81.234%が過ぎ去りました。 |
+| `ko` | `threads-ko` | Seoul | 뎅! 뎅! 뎅! 빅벤이 한국 시간 오후 3시를 알려드립니다. 2026년도 어느새 81.234%가 지나갔습니다. |
 
-After London or Paris changes its clocks, the first post adds a reminder to change your clock. Mexico City and Beijing have no daylight saving time.
+Use only these keys: `ja` and `ko`, not `jp` and `kr`. **An unknown key stops the whole process at startup**, even with `enabled: false`. So for a new language, deploy its `lib/locales/` file first, and only then add the key to `config.js` on the server.
+
+After London or Paris changes its clocks, the first post adds a reminder to change your clock. Beijing, Mexico City, Tokyo and Seoul have no daylight saving time.
 
 To add an account:
 

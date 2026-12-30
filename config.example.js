@@ -61,14 +61,17 @@ export default {
     // Hourly posts don't use this pool: posts have their own 250 / 24h
     replyQuotaHeadroom: 100,
 
-    // Accounts for other languages. The key is the language (en / es / fr, text in lib/locales/)
+    // Accounts for other languages. The key is the language (en / es / fr / ja / ko, text in lib/locales/)
     // and the platform name suffix: en → threads-en, token in data/threads-en-token.json.
+    // Use only these keys (ja, not jp): an unknown one stops the whole process at startup.
     // appId / appSecret / redirectUri come from above. mentions / reply are main account only.
     // Add each account as a Threads Tester, then get its own token (doc/deploy.md)
     accounts: {
       en: { enabled: false, accessToken: '', username: '' },   // London time, BONG
       es: { enabled: false, accessToken: '', username: '' },   // Mexico City time, ¡Dong!
-      fr: { enabled: false, accessToken: '', username: '' }    // Paris time, Dong !
+      fr: { enabled: false, accessToken: '', username: '' },   // Paris time, Dong !
+      ja: { enabled: false, accessToken: '', username: '' },   // Tokyo time, ゴーン！
+      ko: { enabled: false, accessToken: '', username: '' }    // Seoul time, 뎅!
     }
   },
 
